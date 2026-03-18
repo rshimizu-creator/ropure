@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>✨ ディズニー マジック クイズ ✨</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 星空背景 -->
+  <div id="stars"></div>
+
+  <!-- スパークルエフェクト -->
+  <div id="sparkles"></div>
+
+  <div class="container">
+
+    <!-- ===== 画面1: ウェルカム ===== -->
+    <div id="screen-welcome" class="screen">
+      <div class="castle-wrap">
+        <div class="castle"></div>
+      </div>
+
+      <h1 class="title">
+        <span class="magic-star">✨</span>
+        ディズニー<br>マジッククイズ
+        <span class="magic-star">✨</span>
+      </h1>
+
+      <p class="subtitle">夢の世界へようこそ！</p>
+
+      <div class="input-group">
+        <label for="username-input">あなたのお名前は？</label>
+        <input
+          type="text"
+          id="username-input"
+          placeholder="名前を入力してね"
+          maxlength="20"
+          autocomplete="off"
+        >
+      </div>
+
+      <button id="btn-to-category" class="btn btn-primary" disabled>
+        ✨ 冒険をはじめる ✨
+      </button>
+    </div>
+
+    <!-- ===== 画面2: カテゴリ選択 ===== -->
+    <div id="screen-category" class="screen">
+      <h2 class="screen-title">✨ カテゴリを選んでね</h2>
+      <p class="subtitle">キーワードを入力するとサジェストが表示されます</p>
+
+      <div class="suggest-wrapper">
+        <input
+          type="text"
+          id="category-input"
+          placeholder="例：キャラクター、楽曲..."
+          autocomplete="off"
+        >
+        <div id="suggest-list" class="suggest-list"></div>
+      </div>
+
+      <div id="selected-category" class="selected-badge" style="display:none"></div>
+
+      <button id="btn-quiz-start" class="btn btn-primary" disabled>
+        🏰 クイズスタート！
+      </button>
+    </div>
+
+    <!-- ===== 画面3: クイズ ===== -->
+    <div id="screen-quiz" class="screen">
+
+      <div class="quiz-header">
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <div class="quiz-meta">
+          <span id="q-num-label" class="question-num-label">問題 1 / 10</span>
+          <span id="difficulty-badge" class="difficulty-badge EASY">EASY</span>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <p id="question-text" class="question-text">読み込み中...</p>
+      </div>
+
+      <div id="options-grid" class="options-grid"></div>
+
+      <p class="score-display">
+        スコア：<strong id="current-score">0</strong> / <span id="current-total">0</span>
+      </p>
+    </div>
+
+    <!-- ===== 画面4: 結果 ===== -->
+    <div id="screen-result" class="screen">
+
+      <div id="result-emoji" class="result-emoji">🏆</div>
+      <h2 class="result-title">結果発表！</h2>
+
+      <div class="score-circle">
+        <span id="final-score">0</span>
+        <span class="score-out-of">/10</span>
+      </div>
+
+      <p id="result-message" class="result-message"></p>
+
+      <button id="btn-share" class="btn btn-share">
+        𝕏 でシェアする
+      </button>
+
+      <div class="leaderboard">
+        <h3>🏅 ランキング（全記録）</h3>
+        <div id="leaderboard-list"></div>
+      </div>
+
+      <button id="btn-retry" class="btn btn-primary">
+        🔄 別カテゴリに挑戦
+      </button>
+      <button id="btn-top" class="btn btn-secondary">
+        🏠 トップへ戻る
+      </button>
+    </div>
+
+  </div><!-- /.container -->
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
